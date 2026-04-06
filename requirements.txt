@@ -1,0 +1,40 @@
+# ── Forgetful RAG — Production Dependencies ────────────
+# Generated from the virtual environment (.venv)
+# Install with: pip install -r requirements.txt
+
+# Web framework
+fastapi==0.128.8
+uvicorn[standard]==0.39.0
+starlette==0.49.3
+python-multipart==0.0.20
+
+# LangChain ecosystem
+langchain==0.3.28
+langchain-core==0.3.83
+langchain-community==0.3.31
+langchain-openai==0.3.35
+langchain-text-splitters==0.3.11
+
+# LLM provider
+openai==2.30.0
+tiktoken==0.12.0
+
+# Vector database
+chromadb==1.5.5
+
+# Observability
+langfuse==3.7.0
+
+# Configuration
+pydantic==2.12.5
+pydantic-settings==2.11.0
+python-dotenv==1.2.1
+
+# HTTP client (used by langchain/openai)
+httpx==0.28.1
+
+# Core transitive deps (pinned for reproducibility)
+anyio==4.12.1
+numpy==2.0.2
+orjson==3.11.5
+typing_extensions==4.15.0

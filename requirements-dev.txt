@@ -1,0 +1,12 @@
+# ── Forgetful RAG — Development Dependencies ───────────
+# Install with: pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+# Testing
+pytest==8.4.2
+pytest-asyncio==1.2.0
+httpx==0.28.1
+
+# Linting
+ruff==0.15.8
