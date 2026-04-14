@@ -20,7 +20,9 @@ from app.core.config import Settings
 def _set_test_env(monkeypatch):
     """Ensure we never hit real APIs during tests."""
     monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-fake-key")
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-google-fake-key")
     monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-test")
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-test")
     monkeypatch.setenv("LANGFUSE_HOST", "http://localhost:3000")

@@ -21,8 +21,16 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     LOG_LEVEL: str = "info"
 
+    # ── Provider Selection ─────────────────────────────────
+    LLM_PROVIDER: str = "openai"  # "openai" or "google"
+
     # ── OpenAI ─────────────────────────────────────────────
     OPENAI_API_KEY: str = ""
+
+    # ── Google AI Studio (Gemini) ──────────────────────────
+    GOOGLE_API_KEY: str = ""
+    GOOGLE_LLM_MODEL_NAME: str = "gemini-2.0-flash"
+    GOOGLE_EMBEDDING_MODEL_NAME: str = "models/embedding-001"
 
     # ── Langfuse ───────────────────────────────────────────
     LANGFUSE_PUBLIC_KEY: str = ""

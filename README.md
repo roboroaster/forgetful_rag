@@ -8,6 +8,24 @@ An internal knowledge-base backend where document relevance **decays over time**
 - **ChromaDB** — vector database with persistent local storage
 - **LangChain** — orchestration for embeddings + LLM chain
 - **Langfuse** — observability, tracing, and cost tracking
+- **Multi-provider LLM** — supports OpenAI and Google Gemini (AI Studio)
+
+## Provider Configuration
+
+Forgetful RAG supports two LLM providers. Set `LLM_PROVIDER` in your `.env` to choose:
+
+| `LLM_PROVIDER` | Chat Model | Embedding Model | Required Key |
+|----------------|------------|-----------------|--------------|
+| `openai` (default) | `gpt-4o-mini` | `text-embedding-3-small` | `OPENAI_API_KEY` |
+| `google` | `gemini-2.0-flash` | `models/embedding-001` | `GOOGLE_API_KEY` |
+
+**Example — using Google Gemini:**
+```bash
+LLM_PROVIDER=google
+GOOGLE_API_KEY=your-google-api-key
+```
+
+> **⚠️ Embedding dimension caveat:** OpenAI and Google produce different embedding dimensions. A ChromaDB collection created with one provider's embeddings **cannot** be queried with the other. Switching providers requires re-ingesting all documents (or using a different `CHROMA_COLLECTION_NAME`).
 
 ## Quick Start
 

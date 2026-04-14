@@ -15,9 +15,13 @@ langchain-community==0.3.31
 langchain-openai==0.3.35
 langchain-text-splitters==0.3.11
 
-# LLM provider
+# LLM providers
 openai==2.30.0
 tiktoken==0.12.0
+
+# Google Gemini provider
+langchain-google-genai>=2.0
+google-generativeai>=0.8
 
 # Vector database
 chromadb==1.5.5

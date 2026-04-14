@@ -11,8 +11,10 @@ import logging
 
 import chromadb
 from chromadb.api.models.Collection import Collection
+from chromadb.utils.embedding_functions import ChromaLangchainEmbeddingFunction
 
 from app.core.config import get_settings
+from app.services.llm_factory import get_embedding_function
 
 logger = logging.getLogger(__name__)
 
@@ -36,9 +38,14 @@ def get_collection() -> Collection:
     if _collection is None:
         settings = get_settings()
         client = get_chroma_client()
+
+        # Use the provider-aware embedding function (OpenAI or Google)
+        embedding_fn = ChromaLangchainEmbeddingFunction(get_embedding_function())
+
         _collection = client.get_or_create_collection(
             name=settings.CHROMA_COLLECTION_NAME,
             metadata={"hnsw:space": "cosine"},
+            embedding_function=embedding_fn,
         )
         logger.info(
             "ChromaDB collection '%s' ready (%d documents)",

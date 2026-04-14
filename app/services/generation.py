@@ -11,12 +11,12 @@ import logging
 
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
 from langfuse import observe
 
 from app.core.config import get_settings
 from app.observability.langfuse import get_langfuse_handler
 from app.schemas.query import RetrievedChunk
+from app.services.llm_factory import get_chat_llm
 
 logger = logging.getLogger(__name__)
 
@@ -66,11 +66,7 @@ async def generate_answer(question: str, context_chunks: list[RetrievedChunk]) -
     settings = get_settings()
     handler = get_langfuse_handler()
 
-    llm = ChatOpenAI(
-        model=settings.LLM_MODEL_NAME,
-        temperature=0.1,
-        api_key=settings.OPENAI_API_KEY,
-    )
+    llm = get_chat_llm()
 
     chain = _prompt | llm | StrOutputParser()
 

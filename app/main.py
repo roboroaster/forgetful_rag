@@ -28,6 +28,20 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     logger.info("Starting Forgetful RAG (env=%s)", settings.APP_ENV)
 
+    # Validate provider configuration
+    provider = settings.LLM_PROVIDER.lower().strip()
+    if provider == "openai" and not settings.OPENAI_API_KEY:
+        raise RuntimeError(
+            "LLM_PROVIDER is 'openai' but OPENAI_API_KEY is not set. "
+            "Please set it in your .env file."
+        )
+    if provider == "google" and not settings.GOOGLE_API_KEY:
+        raise RuntimeError(
+            "LLM_PROVIDER is 'google' but GOOGLE_API_KEY is not set. "
+            "Please set it in your .env file."
+        )
+    logger.info("LLM provider: %s", provider)
+
     # Eagerly initialise ChromaDB so errors surface immediately
     collection = get_collection()
     logger.info(
