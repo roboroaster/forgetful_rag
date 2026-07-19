@@ -12,18 +12,24 @@ An internal knowledge-base backend where document relevance **decays over time**
 
 ## Frontend UI (New!)
 
-Forgetful RAG now features a premium, modern chat-centric interface built with React, Vite, Tailwind CSS, and Framer Motion. 
+Forgetful RAG now features a premium, modern chat-centric interface.
 
-![Chat Interface](docs/images/chat_interface.png)
+### Tech Stack
+- **React 18** — with **Vite** for blazing fast HMR and builds.
+- **Tailwind CSS v3** — for utility-first, monochrome styling.
+- **Framer Motion** — for fluid micro-animations and page transitions.
+- **Lucide React** — for crisp, clean iconography.
+
+![Chat Interface](readme_images/sample_chat_view.png)
 
 ### Key Features
 - **Interactive Chat Interface**: A sleek, dark-mode chat experience mirroring state-of-the-art LLMs.
 - **Source Explorer Modal**: Click on "View Sources" beneath any AI response to open a beautiful modal revealing the raw text chunks retrieved by the algorithm.
 - **Live RAG Telemetry**: A dynamic dashboard (available as a right-hand sidebar or a bottom status bar) that updates in real-time to show the Average Decay, Freshness, and Popularity scores of the current context window.
 
-![Source Explorer](docs/images/source_explorer.png)
-![Telemetry Sidebar](docs/images/telemetry_sidebar.png)
-![Knowledge Base Ingestion](docs/images/ingestion_modal.png)
+![Source Explorer](readme_images/source_chunk_view.png)
+![Telemetry Sidebar](readme_images/new_chat_view.png)
+![Knowledge Base Ingestion](readme_images/manage_knowledge_base_view.png)
 
 ## Provider Configuration
 
@@ -55,11 +61,17 @@ pip install -e ".[dev]"
 cp .env.example .env
 # Edit .env with your API keys
 
-# 4. Run the server
+# 4. Run the backend server
 uvicorn app.main:app --reload
 
-# 5. Open API docs
-open http://localhost:8000/docs
+# 5. Run the frontend (in a new terminal tab)
+cd frontend
+npm install
+npm run dev
+
+# 6. Open the app
+# Backend API docs: http://localhost:8000/docs
+# Frontend UI: http://localhost:5173
 ```
 
 ## API Endpoints
