@@ -22,7 +22,8 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "info"
 
     # ── Provider Selection ─────────────────────────────────
-    LLM_PROVIDER: str = "openai"  # "openai" or "google"
+    LLM_PROVIDER: str = "google"  # "openai" or "google"
+    EMBEDDING_PROVIDER: str = "local"  # "local", "google", or "openai"
 
     # ── OpenAI ─────────────────────────────────────────────
     OPENAI_API_KEY: str = ""
@@ -30,7 +31,7 @@ class Settings(BaseSettings):
     # ── Google AI Studio (Gemini) ──────────────────────────
     GOOGLE_API_KEY: str = ""
     GOOGLE_LLM_MODEL_NAME: str = "gemini-2.0-flash"
-    GOOGLE_EMBEDDING_MODEL_NAME: str = "models/embedding-001"
+    GOOGLE_EMBEDDING_MODEL_NAME: str = "models/text-embedding-004"
 
     # ── Langfuse ───────────────────────────────────────────
     LANGFUSE_PUBLIC_KEY: str = ""
@@ -44,6 +45,7 @@ class Settings(BaseSettings):
     # ── Models ─────────────────────────────────────────────
     LLM_MODEL_NAME: str = "gpt-4o-mini"
     EMBEDDING_MODEL_NAME: str = "text-embedding-3-small"
+    LOCAL_EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
 
     # ── Decay Parameters ───────────────────────────────────
     DECAY_HALF_LIFE_DAYS: float = 30.0

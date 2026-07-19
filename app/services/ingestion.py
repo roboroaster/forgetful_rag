@@ -84,9 +84,15 @@ def ingest_document(content: str, source: str) -> IngestResponse:
             )
         )
 
-    # Batch upsert new chunks
+    # Batch upsert new chunks to respect Chroma/SQLite limits
     if ids:
-        collection.add(ids=ids, documents=documents, metadatas=metadatas)
+        batch_size = 4000
+        for i in range(0, len(ids), batch_size):
+            collection.add(
+                ids=ids[i : i + batch_size],
+                documents=documents[i : i + batch_size],
+                metadatas=metadatas[i : i + batch_size],
+            )
         logger.info("Stored %d new chunks for doc_id=%s", len(ids), doc_id[:12])
 
     return IngestResponse(

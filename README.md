@@ -10,6 +10,21 @@ An internal knowledge-base backend where document relevance **decays over time**
 - **Langfuse** — observability, tracing, and cost tracking
 - **Multi-provider LLM** — supports OpenAI and Google Gemini (AI Studio)
 
+## Frontend UI (New!)
+
+Forgetful RAG now features a premium, modern chat-centric interface built with React, Vite, Tailwind CSS, and Framer Motion. 
+
+![Chat Interface](docs/images/chat_interface.png)
+
+### Key Features
+- **Interactive Chat Interface**: A sleek, dark-mode chat experience mirroring state-of-the-art LLMs.
+- **Source Explorer Modal**: Click on "View Sources" beneath any AI response to open a beautiful modal revealing the raw text chunks retrieved by the algorithm.
+- **Live RAG Telemetry**: A dynamic dashboard (available as a right-hand sidebar or a bottom status bar) that updates in real-time to show the Average Decay, Freshness, and Popularity scores of the current context window.
+
+![Source Explorer](docs/images/source_explorer.png)
+![Telemetry Sidebar](docs/images/telemetry_sidebar.png)
+![Knowledge Base Ingestion](docs/images/ingestion_modal.png)
+
 ## Provider Configuration
 
 Forgetful RAG supports two LLM providers. Set `LLM_PROVIDER` in your `.env` to choose:

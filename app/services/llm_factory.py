@@ -5,6 +5,7 @@ embedding model based on the configured LLM_PROVIDER setting.
 Supported providers:
   - "openai"  → ChatOpenAI + OpenAIEmbeddings
   - "google"  → ChatGoogleGenerativeAI + GoogleGenerativeAIEmbeddings
+  - "local"   → HuggingFaceEmbeddings (Embeddings only)
 
 Imports for each provider are done lazily so the unused provider's
 package does not need to be installed.
@@ -21,7 +22,7 @@ from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-_SUPPORTED_PROVIDERS = ("openai", "google")
+_SUPPORTED_PROVIDERS = ("openai", "google", "local")
 
 
 def get_chat_llm(temperature: float = 0.1) -> BaseChatModel:
@@ -65,11 +66,19 @@ def get_embedding_function() -> Embeddings:
     """
     Return the configured LangChain embedding model.
 
-    Uses ``LLM_PROVIDER`` from settings to decide which backend to
+    Uses ``EMBEDDING_PROVIDER`` from settings to decide which backend to
     instantiate.
     """
     settings = get_settings()
-    provider = settings.LLM_PROVIDER.lower().strip()
+    provider = settings.EMBEDDING_PROVIDER.lower().strip()
+
+    if provider == "local":
+        from langchain_huggingface import HuggingFaceEmbeddings
+
+        logger.debug("Creating HuggingFaceEmbeddings (model=%s)", settings.LOCAL_EMBEDDING_MODEL_NAME)
+        return HuggingFaceEmbeddings(
+            model_name=settings.LOCAL_EMBEDDING_MODEL_NAME,
+        )
 
     if provider == "openai":
         from langchain_openai import OpenAIEmbeddings

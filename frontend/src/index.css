@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 100%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 98%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+/* Custom markdown styling for chat */
+.prose pre {
+  @apply bg-[#1a1a1a] p-4 rounded-lg overflow-x-auto border border-border;
+}
+.prose code {
+  @apply bg-[#2a2a2a] px-1.5 py-0.5 rounded text-sm;
+}
+.prose pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+.prose p {
+  @apply mb-4 leading-relaxed;
+}
+.prose p:last-child {
+  @apply mb-0;
+}
+.prose ul {
+  @apply list-disc list-inside mb-4;
+}
+.prose ol {
+  @apply list-decimal list-inside mb-4;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply font-semibold mb-2 mt-4 text-primary;
+}

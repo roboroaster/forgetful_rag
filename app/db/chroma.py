@@ -32,6 +32,16 @@ def get_chroma_client() -> chromadb.ClientAPI:
     return _client
 
 
+from chromadb.api.types import EmbeddingFunction, Documents, Embeddings
+
+class LangchainEmbeddingAdapter(EmbeddingFunction):
+    """Adapts LangChain's Embeddings interface to Chroma's EmbeddingFunction."""
+    def __init__(self, lc_embeddings):
+        self.lc_embeddings = lc_embeddings
+
+    def __call__(self, input: Documents) -> Embeddings:
+        return self.lc_embeddings.embed_documents(list(input))
+
 def get_collection() -> Collection:
     """Return (or create) the default collection for Forgetful RAG."""
     global _collection
@@ -39,8 +49,8 @@ def get_collection() -> Collection:
         settings = get_settings()
         client = get_chroma_client()
 
-        # Use the provider-aware embedding function (OpenAI or Google)
-        embedding_fn = ChromaLangchainEmbeddingFunction(get_embedding_function())
+        # Use the provider-aware embedding function wrapped in our custom adapter
+        embedding_fn = LangchainEmbeddingAdapter(get_embedding_function())
 
         _collection = client.get_or_create_collection(
             name=settings.CHROMA_COLLECTION_NAME,
