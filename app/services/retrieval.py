@@ -112,6 +112,7 @@ def retrieve_and_rerank(question: str, k_final_override: int | None = None) -> l
         query_texts=[question],
         n_results=settings.K_FETCH,
         include=["documents", "metadatas", "distances"],
+        where={"is_enabled": True},
     )
 
     ids = results["ids"][0] if results["ids"] else []

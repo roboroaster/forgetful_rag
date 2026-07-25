@@ -81,6 +81,10 @@ npm run dev
 | `POST` | `/api/v1/ingest` | Upload raw text into the knowledge base |
 | `POST` | `/api/v1/ingest/file` | Upload a document file (PDF, DOCX, XLSX, TXT) into the knowledge base |
 | `POST` | `/api/v1/query` | Ask a question (RAG pipeline with time-decay reranking) |
+| `GET` | `/api/v1/documents` | List all unique documents stored in the knowledge base |
+| `PATCH` | `/api/v1/documents/{doc_id}/toggle` | Enable or disable a document from being queried in RAG |
+| `DELETE` | `/api/v1/documents/{doc_id}` | Hard delete a document and its chunks |
+| `GET` | `/api/v1/documents/{doc_id}/download` | Download the original uploaded file or dynamically-reassembled text |
 | `GET` | `/api/v1/health` | Liveness check |
 | `GET` | `/api/v1/health/ready` | Readiness check (verifies ChromaDB) |
 

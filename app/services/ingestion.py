@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 @observe(name="ingest-document")
-def ingest_document(content: str, source: str) -> IngestResponse:
+def ingest_document(content: str, source: str, file_size: int = 0, local_path: str = "") -> IngestResponse:
     """
     Chunk, embed, and store a document in ChromaDB.
 
@@ -74,6 +74,9 @@ def ingest_document(content: str, source: str) -> IngestResponse:
                 "last_accessed": now,
                 "access_count": 0,
                 "content_hash": c_hash,
+                "is_enabled": True,
+                "file_size": file_size,
+                "local_path": local_path,
             }
         )
         chunk_infos.append(

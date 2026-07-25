@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     LOG_LEVEL: str = "info"
     MAX_UPLOAD_SIZE_MB: int = 50
+    UPLOAD_DIR: str = "./uploads"
 
     # ── Provider Selection ─────────────────────────────────
     LLM_PROVIDER: str = "google"  # "openai" or "google"

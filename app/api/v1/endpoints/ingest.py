@@ -33,7 +33,25 @@ async def ingest_endpoint(request: IngestRequest) -> IngestResponse:
     Accept a document's text content, split it into chunks,
     embed each chunk, and store in ChromaDB with metadata.
     """
-    return ingest_document(content=request.content, source=request.source)
+    import uuid
+    settings = get_settings()
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+    
+    unique_id = str(uuid.uuid4())
+    safe_filename = f"{unique_id}.txt"
+    file_path = os.path.join(settings.UPLOAD_DIR, safe_filename)
+    
+    content_bytes = request.content.encode("utf-8")
+    file_size = len(content_bytes)
+    
+    with open(file_path, "wb") as f:
+        f.write(content_bytes)
+        
+    source = request.source
+    if not source.endswith(".txt") and not source.endswith(".md"):
+        source = f"{source}.txt"
+        
+    return ingest_document(content=request.content, source=source, file_size=file_size, local_path=file_path)
 
 
 @router.post(
@@ -47,6 +65,8 @@ async def ingest_file_endpoint(file: UploadFile = File(...)) -> IngestResponse:
     Accept a file upload, parse it to extract text, split into chunks,
     embed each chunk, and store in ChromaDB with metadata.
     """
+    import uuid
+    
     settings = get_settings()
     
     # Check file size if it's available in the file object (fastapi > 0.100.0)
@@ -63,34 +83,44 @@ async def ingest_file_endpoint(file: UploadFile = File(...)) -> IngestResponse:
             detail=f"Unsupported file type for {file.filename}",
         )
 
-    # Save to a temporary file
-    fd, temp_path = tempfile.mkstemp(suffix=os.path.splitext(file.filename)[1])
-    os.close(fd)
+    # Ensure upload directory exists
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+    
+    # Save to a permanent file with a UUID to prevent collisions
+    unique_id = str(uuid.uuid4())
+    ext = os.path.splitext(file.filename)[1]
+    safe_filename = f"{unique_id}{ext}"
+    file_path = os.path.join(settings.UPLOAD_DIR, safe_filename)
     
     try:
-        with open(temp_path, "wb") as buffer:
+        with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
         
+        file_size = os.path.getsize(file_path)
         # Check actual size on disk as a fallback
-        if os.path.getsize(temp_path) > settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024:
+        if file_size > settings.MAX_UPLOAD_SIZE_MB * 1024 * 1024:
+            os.remove(file_path)
             raise HTTPException(
                 status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
                 detail=f"File too large. Maximum size is {settings.MAX_UPLOAD_SIZE_MB}MB",
             )
             
-        content = parser.parse(temp_path)
+        content = parser.parse(file_path)
     except Exception as e:
+        if os.path.exists(file_path):
+            os.remove(file_path)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error parsing file: {str(e)}",
         )
-    finally:
-        os.remove(temp_path)
 
     if not content or not content.strip():
+        if os.path.exists(file_path):
+            os.remove(file_path)
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="Could not extract text from the file.",
         )
 
-    return ingest_document(content=content, source=file.filename)
+    # We store the original filename as the source, not the UUID one
+    return ingest_document(content=content, source=file.filename, file_size=file_size, local_path=file_path)
