@@ -11,6 +11,21 @@ export const ingestDocument = async (content, source = 'unknown') => {
   }
   return response.json();
 };
+export const ingestFile = async (file) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  
+  const response = await fetch('/api/v1/ingest/file', {
+    method: 'POST',
+    body: formData,
+  });
+  
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.detail || 'Failed to ingest file');
+  }
+  return response.json();
+};
 
 export const queryKnowledgeBase = async (question, k_final = 5) => {
   const response = await fetch('/api/v1/query', {

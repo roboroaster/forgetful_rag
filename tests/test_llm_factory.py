@@ -69,8 +69,8 @@ class TestGetEmbeddingFunction:
     """Verify that get_embedding_function returns the correct type per provider."""
 
     def test_openai_embeddings(self, monkeypatch):
-        """LLM_PROVIDER=openai should return OpenAIEmbeddings."""
-        monkeypatch.setenv("LLM_PROVIDER", "openai")
+        """EMBEDDING_PROVIDER=openai should return OpenAIEmbeddings."""
+        monkeypatch.setenv("EMBEDDING_PROVIDER", "openai")
         monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
 
         from app.core.config import get_settings
@@ -83,8 +83,8 @@ class TestGetEmbeddingFunction:
         assert isinstance(embeddings, OpenAIEmbeddings)
 
     def test_google_embeddings(self, monkeypatch):
-        """LLM_PROVIDER=google should return GoogleGenerativeAIEmbeddings."""
-        monkeypatch.setenv("LLM_PROVIDER", "google")
+        """EMBEDDING_PROVIDER=google should return GoogleGenerativeAIEmbeddings."""
+        monkeypatch.setenv("EMBEDDING_PROVIDER", "google")
         monkeypatch.setenv("GOOGLE_API_KEY", "test-google-key")
 
         from app.core.config import get_settings
@@ -97,13 +97,13 @@ class TestGetEmbeddingFunction:
         assert isinstance(embeddings, GoogleGenerativeAIEmbeddings)
 
     def test_unknown_provider_raises_error(self, monkeypatch):
-        """An unknown LLM_PROVIDER should raise ValueError for embeddings too."""
-        monkeypatch.setenv("LLM_PROVIDER", "cohere")
+        """An unknown EMBEDDING_PROVIDER should raise ValueError for embeddings too."""
+        monkeypatch.setenv("EMBEDDING_PROVIDER", "cohere")
 
         from app.core.config import get_settings
         get_settings.cache_clear()
 
         from app.services.llm_factory import get_embedding_function
 
-        with pytest.raises(ValueError, match="Unknown LLM_PROVIDER"):
+        with pytest.raises(ValueError, match="Unknown EMBEDDING_PROVIDER"):
             get_embedding_function()
